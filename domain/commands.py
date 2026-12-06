@@ -1,5 +1,5 @@
 """HTTP and CLI operations for fare wording, schedules and allotments."""
-from domain import catalogue, editions, journeys, phrases, tickets
+from domain import catalogue, editions, journeys, phrases, tickets, waitlist
 
 ALL = ("viewer","operator","admin")
 TEAM = ("operator","admin")
@@ -25,11 +25,20 @@ OPERATIONS = {
     "get-quote":(tickets.quote_status, TEAM),
     "hold-group-seats":(tickets.place_hold, TEAM),
     "release-group-seats":(tickets.release_hold, TEAM),
+    "join-waitlist":(waitlist.join, TEAM),
+    "list-waitlist":(waitlist.inspect, TEAM),
+    "recommend-waitlist":(waitlist.recommend, TEAM),
+    "promote-waitlist":(waitlist.promote, TEAM),
+    "restore-waitlist-entry":(waitlist.restore, TEAM),
+    "drop-waitlist-entry":(waitlist.drop, TEAM),
 }
 
 NO_REPLAY = frozenset({
     "browse-catalogue","review-dictionary","dictionary-history","inspect-phrase","compare-dictionaries",
-    "rewrite-journey","price-journey","get-quote",
+    "rewrite-journey","price-journey","get-quote","list-waitlist","recommend-waitlist",
 })
 
-worker_once = tickets.expire_quotes
+
+def worker_once(conn):
+    tickets.expire_quotes(conn)
+    waitlist.sweep(conn)
