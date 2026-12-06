@@ -1,0 +1,18 @@
+{
+  "travel_day": "2042-04-22",
+  "terminals": [
+    {"terminal_code":"CEDAR","public_name":"Cedar Terminal","zone":"INLAND"},
+    {"terminal_code":"MOOR","public_name":"Moor Junction","zone":"TRANSFER"},
+    {"terminal_code":"HARBOR","public_name":"Harbor Station","zone":"COAST"},
+    {"terminal_code":"IVY","public_name":"Ivy Coach Stop","zone":"INLAND"}
+  ],
+  "services": [
+    {"segment_code":"CEDAR-MOOR-AM","origin":"CEDAR","destination":"MOOR","dep_minute":480,"arr_minute":560},
+    {"segment_code":"MOOR-HARBOR-AM","origin":"MOOR","destination":"HARBOR","dep_minute":585,"arr_minute":660},
+    {"segment_code":"MOOR-HARBOR-TIGHT","origin":"MOOR","destination":"HARBOR","dep_minute":565,"arr_minute":638},
+    {"segment_code":"CEDAR-MOOR-LATE","origin":"CEDAR","destination":"MOOR","dep_minute":1380,"arr_minute":1455},
+    {"segment_code":"MOOR-HARBOR-LATE","origin":"MOOR","destination":"HARBOR","dep_minute":45,"arr_minute":120},
+    {"segment_code":"CEDAR-HARBOR-AM","origin":"CEDAR","destination":"HARBOR","dep_minute":510,"arr_minute":650},
+    {"segment_code":"IVY-HARBOR-AM","origin":"IVY","destination":"HARBOR","dep_minute":610,"arr_minute":765}
+  ]
+}

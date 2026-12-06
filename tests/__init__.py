@@ -1,0 +1,1 @@
+"""Booking workstation regression tests."""
